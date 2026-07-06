@@ -503,6 +503,53 @@ function showResults() {
     resultTagline.textContent = profile.tagline;
     resultEmoji.textContent = profile.emoji;
     
+    // Render dynamic score details table
+    const scores = calculateScores();
+    const tableBody = document.getElementById("score-table-body");
+    tableBody.innerHTML = "";
+    
+    const dimensionsList = [
+        { title: "에너지의 방향", keyLeft: "E", nameLeft: "외향", keyRight: "I", nameRight: "내향" },
+        { title: "대상의 인식방식", keyLeft: "S", nameLeft: "감각", keyRight: "N", nameRight: "직관" },
+        { title: "의사결정 기준", keyLeft: "T", nameLeft: "사고", keyRight: "F", nameRight: "감정" },
+        { title: "일상의 계획방식", keyLeft: "J", nameLeft: "판단", keyRight: "P", nameRight: "인식" }
+    ];
+    
+    dimensionsList.forEach(dim => {
+        const valLeft = scores[dim.keyLeft];
+        const valRight = scores[dim.keyRight];
+        const finalJudge = valLeft >= valRight ? dim.keyLeft : dim.keyRight;
+        
+        const tr = document.createElement("tr");
+        
+        // Dimension title
+        const tdTitle = document.createElement("td");
+        tdTitle.className = "score-dimension-title";
+        tdTitle.textContent = dim.title;
+        tr.appendChild(tdTitle);
+        
+        // Detailed score counts comparison
+        const tdDetail = document.createElement("td");
+        tdDetail.innerHTML = `
+            <div class="score-vs-detail">
+                <span class="score-value-tag score-value-${dim.keyLeft.toLowerCase()}">${dim.nameLeft} ${valLeft}</span>
+                <span class="score-vs-divider">vs</span>
+                <span class="score-value-tag score-value-${dim.keyRight.toLowerCase()}">${dim.nameRight} ${valRight}</span>
+            </div>
+        `;
+        tr.appendChild(tdDetail);
+        
+        // Judge letter badge
+        const tdJudge = document.createElement("td");
+        const badgeSpan = document.createElement("span");
+        badgeSpan.className = `score-table-badge type-${finalJudge.toLowerCase()}`;
+        badgeSpan.textContent = finalJudge;
+        tdJudge.appendChild(badgeSpan);
+        tr.appendChild(tdJudge);
+        
+        tableBody.appendChild(tr);
+    });
+    
     // Render traits list items dynamically
     resultTraits.innerHTML = "";
     profile.traits.forEach(trait => {
@@ -536,7 +583,7 @@ function showResults() {
     }, 200);
 }
 
-function calculateMBTI() {
+function calculateScores() {
     let dimensions = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
     
     answers.forEach((choice, index) => {
@@ -555,6 +602,12 @@ function calculateMBTI() {
             else dimensions.P++;
         }
     });
+    
+    return dimensions;
+}
+
+function calculateMBTI() {
+    const dimensions = calculateScores();
     
     let result = "";
     result += dimensions.E >= dimensions.I ? "E" : "I";
