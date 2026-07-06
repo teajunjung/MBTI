@@ -1,4 +1,15 @@
-// MBTI Test Question Dataset (12 Questions)
+// Dynamic Nature Background Constants
+const defaultWelcomeBg = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200";
+const loadingBg = "https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200";
+
+function setNatureBg(url) {
+    const bgElem = document.getElementById("bg-nature");
+    if (bgElem) {
+        bgElem.style.backgroundImage = `url('${url}')`;
+    }
+}
+
+// MBTI Test Question Dataset (15 Questions with Nature Backgrounds)
 // Option A maps to E, S, T, J | Option B maps to I, N, F, P
 const questions = [
     {
@@ -6,109 +17,124 @@ const questions = [
         dimension: "EI",
         text: "주말에 오롯이 나만의 자유 시간이 생겼을 때 나의 행동은?",
         optionA: "밀려있던 약속을 잡고 친구들과 함께 밖에서 시간을 보낸다.",
-        optionB: "집에서 영화나 유튜브를 보며 혼자 조용히 에너지를 충전한다."
+        optionB: "집에서 영화나 유튜브를 보며 혼자 조용히 에너지를 충전한다.",
+        bgImage: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200" // 울창한 숲
     },
     {
         id: 2,
         dimension: "EI",
         text: "새로운 소모임이나 낯선 모임에 참석했을 때 나는?",
         optionA: "어색함을 풀기 위해 먼저 다가가 가벼운 대화를 건넨다.",
-        optionB: "상대방이 먼저 말을 걸어올 때까지 조용히 자리를 지킨다."
+        optionB: "상대방이 먼저 말을 걸어올 때까지 조용히 자리를 지킨다.",
+        bgImage: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200" // 아침 산맥
     },
     {
         id: 3,
         dimension: "EI",
         text: "기분이 아주 우울하고 스트레스가 극에 달했을 때 나는?",
         optionA: "친구들을 만나 맛있는 음식을 먹고 수다를 떨며 풀어버린다.",
-        optionB: "누구와도 연락을 끊고 방에서 홀로 시간을 보내며 생각을 정리한다."
+        optionB: "누구와도 연락을 끊고 방에서 홀로 시간을 보내며 생각을 정리한다.",
+        bgImage: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1200" // 별빛 밤하늘
     },
     {
         id: 4,
         dimension: "SN",
         text: "소설을 읽거나 영화를 감상할 때 내가 더 몰입하는 부분은?",
         optionA: "스토리의 팩트, 시각적 묘사, 그리고 인물 간의 실제 행동",
-        optionB: "인물의 깊은 내면 심리, 숨겨진 암시와 결말 이후의 상상"
+        optionB: "인물의 깊은 내면 심리, 숨겨진 암시와 결말 이후의 상상",
+        bgImage: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200" // 신비로운 호수
     },
     {
         id: 5,
         dimension: "SN",
         text: "친구가 \"내일 날씨 엄청 맑대!\"라고 이야기할 때 나의 머릿속 생각은?",
         optionA: "\"내일 이불 빨래 널기 좋은 날씨네. 세탁기 돌려야겠다.\"",
-        optionB: "\"날씨도 좋은데 내일은 갑자기 어딘가로 훌쩍 떠나볼까?\""
+        optionB: "\"날씨도 좋은데 내일은 갑자기 어딘가로 훌쩍 떠나볼까?\"",
+        bgImage: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?q=80&w=1200" // 맑은 하늘
     },
     {
         id: 6,
         dimension: "SN",
         text: "새로운 요리를 해보려고 인터넷 레시피를 열었을 때 나는?",
         optionA: "정해진 계량(g, 스푼)과 타이머 시간을 정확하게 지켜가며 만든다.",
-        optionB: "눈대중으로 대충 감을 잡고 취향껏 재료를 넣어가며 내 식으로 요리한다."
+        optionB: "눈대중으로 대충 감을 잡고 취향껏 재료를 넣어가며 내 식으로 요리한다.",
+        bgImage: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1200" // 아침 정원
     },
     {
         id: 7,
         dimension: "TF",
         text: "친구가 \"나 너무 우울해서 기분 전환하려고 화분 샀어...\"라고 했을 때 나의 반응은?",
         optionA: "\"무슨 화분 샀어? 키우기 편한 종이야? 사진 보여줘!\"",
-        optionB: "\"우울해? ㅠㅠ 무슨 일 있어? 마음은 좀 괜찮아진 거야?\""
+        optionB: "\"우울해? ㅠㅠ 무슨 일 있어? 마음은 좀 괜찮아진 거야?\"",
+        bgImage: "https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?q=80&w=1200" // 촉촉한 잎사귀
     },
     {
         id: 8,
         dimension: "TF",
         text: "친구가 오랫동안 준비한 시험에서 떨어져서 눈물을 흘릴 때 나는?",
         optionA: "어떤 과목이 아쉬웠는지 물어보고 현실적인 다음 합격 전략을 논한다.",
-        optionB: "말없이 곁에서 슬픔을 같이 느껴주고 토닥이며 따뜻하게 공감한다."
+        optionB: "말없이 곁에서 슬픔을 같이 느껴주고 토닥이며 따뜻하게 공감한다.",
+        bgImage: "https://images.unsplash.com/photo-1437419764061-2473afe69fc2?q=80&w=1200" // 비오는 창가
     },
     {
         id: 9,
         dimension: "TF",
         text: "회사나 학교에서 진행한 내 결과물에 대해 누군가 피드백을 주었을 때 나는?",
         optionA: "피드백 내용의 타당성과 객관적인 보완점에 집중해서 분석한다.",
-        optionB: "피드백을 하는 사람의 말투나 나를 지적하는 상황에 더 신경이 쓰이고 속상하다."
+        optionB: "피드백을 하는 사람의 말투나 나를 지적하는 상황에 더 신경이 쓰이고 속상하다.",
+        bgImage: "https://images.unsplash.com/photo-1472214222541-d510753a4907?q=80&w=1200" // 노을 들판
     },
     {
         id: 10,
         dimension: "JP",
         text: "가장 좋아하는 사람과 장기 여행을 계획할 때 나의 스타일은?",
         optionA: "일자별, 시간별 이동 동선, 예비 맛집까지 꼼꼼히 정리해서 공유한다.",
-        optionB: "항공권과 꼭 가고 싶은 핫플 한두 곳만 정해놓고 상황에 맞게 즐긴다."
+        optionB: "항공권과 꼭 가고 싶은 핫플 한두 곳만 정해놓고 상황에 맞게 즐긴다.",
+        bgImage: "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?q=80&w=1200" // 오로라 밤하늘
     },
     {
         id: 11,
         dimension: "JP",
         text: "마감 기한이 있는 프로젝트나 시험 공부를 해야 할 때 나는?",
         optionA: "계획표를 세워 매일 정해진 분량을 차근차근 나누어 완성한다.",
-        optionB: "미루고 미루며 여유를 즐기다 마감 직전 초인적인 벼락치기를 집중한다."
+        optionB: "미루고 미루며 여유를 즐기다 마감 직전 초인적인 벼락치기를 집중한다.",
+        bgImage: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=1200" // 파도치는 바다
     },
     {
         id: 12,
         dimension: "JP",
         text: "내 방이나 공부/업무용 책상을 정리할 때 내 상태는?",
         optionA: "모든 물건이 정해진 위치에 완벽하게 정돈되어 있어야 마음이 편안하다.",
-        optionB: "조금 어질러져 있는 편이지만, 내가 필요한 것은 어디 있는지 다 안다."
+        optionB: "조금 어질러져 있는 편이지만, 내가 필요한 것은 어디 있는지 다 안다.",
+        bgImage: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?q=80&w=1200" // 겨울 숲
     },
     {
         id: 13,
         dimension: "EI",
         text: "단체 모임에서 대화 주제가 내가 전혀 모르는 분야로 흘러갈 때 나의 반응은?",
         optionA: "적극적으로 질문을 하거나 리액션을 하며 대화의 흐름에 자연스럽게 낀다.",
-        optionB: "리액션만 가볍게 하며 다른 아는 주제가 나올 때까지 조용히 듣는다."
+        optionB: "리액션만 가볍게 하며 다른 아는 주제가 나올 때까지 조용히 듣는다.",
+        bgImage: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=1200" // 모래 사막
     },
     {
         id: 14,
         dimension: "SN",
         text: "길을 가다가 매우 독특하고 신기하게 생긴 건물을 보았을 때 나는?",
         optionA: "건물의 외부 디자인, 유리창 형태, 사용된 건축 자재 등에 흥미를 느낀다.",
-        optionB: "누가 지었을지, 건물 안에서는 어떤 사람들이 일하고 있을지 상상해 본다."
+        optionB: "누가 지었을지, 건물 안에서는 어떤 사람들이 일하고 있을지 상상해 본다.",
+        bgImage: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200" // 붉은 협곡
     },
     {
         id: 15,
         dimension: "TF",
         text: "친구가 나에게 속상한 고민을 털어놓으며 눈물을 흘릴 때 내 머릿속에 가장 먼저 드는 생각은?",
         optionA: "무엇 때문에 친구가 이렇게 상처를 받고 눈물을 흘리게 되었는지 원인을 파악한다.",
-        optionB: "마음이 너무 아프다... 어떻게 해야 친구의 기분을 달래주고 위로할 수 있을지 고민한다."
+        optionB: "마음이 너무 아프다... 어떻게 해야 친구의 기분을 달래주고 위로할 수 있을지 고민한다.",
+        bgImage: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=1200" // 숲속 계곡물
     }
 ];
 
-// Comprehensive 16 MBTI Descriptions Dataset
+// Comprehensive 16 MBTI Descriptions Dataset with unique nature backgrounds
 const mbtiProfiles = {
     "ISTJ": {
         title: "소금형",
@@ -123,7 +149,8 @@ const mbtiProfiles = {
         ],
         careers: ["공무원", "회계사", "금융 애널리스트", "프로젝트 매니저", "정보보안 전문가"],
         good: { type: "ESFP", desc: "자유로운 영혼의 연예인" },
-        bad: { type: "ENFP", desc: "재기발랄한 활동가" }
+        bad: { type: "ENFP", desc: "재기발랄한 활동가" },
+        bgImage: "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?q=80&w=1200" // 고요한 삼림
     },
     "ISFJ": {
         title: "권력형",
@@ -138,7 +165,8 @@ const mbtiProfiles = {
         ],
         careers: ["간호사/의사", "초등 교사", "사회복지사", "인사담당자", "비서/행정"],
         good: { type: "ESTP", desc: "모험을 즐기는 사업가" },
-        bad: { type: "ENTP", desc: "뜨거운 논쟁을 즐기는 변론가" }
+        bad: { type: "ENTP", desc: "뜨거운 논쟁을 즐기는 변론가" },
+        bgImage: "https://images.unsplash.com/photo-1500627869374-13cd993b1115?q=80&w=1200" // 햇살 초원
     },
     "INFJ": {
         title: "예언자형",
@@ -153,7 +181,8 @@ const mbtiProfiles = {
         ],
         careers: ["심리 상담사", "문학 작가", "커리어 코치", "디자이너", "인권 운동가"],
         good: { type: "ENFP", desc: "재기발랄한 활동가" },
-        bad: { type: "ESTP", desc: "모험을 즐기는 사업가" }
+        bad: { type: "ESTP", desc: "모험을 즐기는 사업가" },
+        bgImage: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1200" // 안개 낀 숲속 호수
     },
     "INTJ": {
         title: "과학자형",
@@ -168,7 +197,8 @@ const mbtiProfiles = {
         ],
         careers: ["소프트웨어 아키텍트", "투자 분석가", "전략 기획자", "연구원", "시스템 분석가"],
         good: { type: "ENFP", desc: "재기발랄한 활동가" },
-        bad: { type: "ESFP", desc: "자유로운 영혼의 연예인" }
+        bad: { type: "ESFP", desc: "자유로운 영혼의 연예인" },
+        bgImage: "https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?q=80&w=1200" // 거대한 산 바위
     },
     "ISTP": {
         title: "백과사전형",
@@ -183,7 +213,8 @@ const mbtiProfiles = {
         ],
         careers: ["엔지니어", "시스템 분석가", "파일럿", "소방관/경찰관", "정밀 기술가"],
         good: { type: "ESTJ", desc: "엄격한 관리자" },
-        bad: { type: "ENFJ", desc: "정의로운 사회운동가" }
+        bad: { type: "ENFJ", desc: "정의로운 사회운동가" },
+        bgImage: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200" // 거친 돌산길
     },
     "ISFP": {
         title: "예술가형",
@@ -198,7 +229,8 @@ const mbtiProfiles = {
         ],
         careers: ["화가/조각가", "조경 디자이너", "음악가", "요리사", "동물 행동 교정사"],
         good: { type: "ENFJ", desc: "정의로운 사회운동가" },
-        bad: { type: "ENTJ", desc: "대담한 통솔자" }
+        bad: { type: "ENTJ", desc: "대담한 통솔자" },
+        bgImage: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?q=80&w=1200" // 꽃이 핀 들판
     },
     "INFP": {
         title: "잔다르크형",
@@ -213,7 +245,8 @@ const mbtiProfiles = {
         ],
         careers: ["에세이 작가", "정신건강 상담사", "출판 기획자", "예술 치료사", "비영리재단 코디네이터"],
         good: { type: "ENTJ", desc: "대담한 통솔자" },
-        bad: { type: "ESTJ", desc: "엄격한 관리자" }
+        bad: { type: "ESTJ", desc: "엄격한 관리자" },
+        bgImage: "https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1200" // 신비로운 푸른 숲속
     },
     "INTP": {
         title: "아이디어형",
@@ -228,7 +261,8 @@ const mbtiProfiles = {
         ],
         careers: ["학술 연구원", "수학자/물리학자", "게임 개발자", "보안 분석가", "전략 컨설턴트"],
         good: { type: "ENTJ", desc: "대담한 통솔자" },
-        bad: { type: "ESFJ", desc: "사교적인 외교관" }
+        bad: { type: "ESFJ", desc: "사교적인 외교관" },
+        bgImage: "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=1200" // 은하수 밤하늘
     },
     "ESTP": {
         title: "수완좋은 활동가형",
@@ -243,7 +277,8 @@ const mbtiProfiles = {
         ],
         careers: ["영업 대표", "엔터프라이즈 창업가", "스포츠 분석가/코치", "소방관/경찰관", "주식 브로커"],
         good: { type: "ISFJ", desc: "용감한 수호자" },
-        bad: { type: "INFJ", desc: "선의의 옹호자" }
+        bad: { type: "INFJ", desc: "선의의 옹호자" },
+        bgImage: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=1200" // 성난 바다 파도
     },
     "ESFP": {
         title: "사교적인 유형",
@@ -258,7 +293,8 @@ const mbtiProfiles = {
         ],
         careers: ["이벤트 디자이너", "연예인/크리에이터", "스튜어디스/가이드", "초등교사", "마케터"],
         good: { type: "ISTJ", desc: "청렴결백한 공직자" },
-        bad: { type: "INTJ", desc: "용의주도한 전략가" }
+        bad: { type: "INTJ", desc: "용의주도한 전략가" },
+        bgImage: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200" // 해질녘 해변
     },
     "ENFP": {
         title: "재기발랄한 활동가형",
@@ -273,7 +309,8 @@ const mbtiProfiles = {
         ],
         careers: ["마케팅 디렉터", "홍보 전문가", "카피라이터", "예술 감독", "스타트업 창업가"],
         good: { type: "INFJ", desc: "선의의 옹호자" },
-        bad: { type: "ISTJ", desc: "청렴결백한 공직자" }
+        bad: { type: "ISTJ", desc: "청렴결백한 공직자" },
+        bgImage: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=1200" // 무지개 계곡
     },
     "ENTP": {
         title: "발명가형",
@@ -288,7 +325,8 @@ const mbtiProfiles = {
         ],
         careers: ["제품 기획자", "벤처 캐피털리스트", "정치 전략가", "컨설턴트", "유튜버/크리에이터"],
         good: { type: "INFJ", desc: "선의의 옹호자" },
-        bad: { type: "ISFJ", desc: "용감한 수호자" }
+        bad: { type: "ISFJ", desc: "용감한 수호자" },
+        bgImage: "https://images.unsplash.com/photo-1482005253821-5d6a2c685879?q=80&w=1200" // 번개 치는 구름
     },
     "ESTJ": {
         title: "사업가형",
@@ -303,7 +341,8 @@ const mbtiProfiles = {
         ],
         careers: ["경영 관리자", "경찰/군인 간부", "공장장", "감사원", "재무 오피서"],
         good: { type: "INTP", desc: "논리적인 사색가" },
-        bad: { type: "INFP", desc: "열정적인 중재자" }
+        bad: { type: "INFP", desc: "열정적인 중재자" },
+        bgImage: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1200" // 정돈된 침엽수림
     },
     "ESFJ": {
         title: "친선도모형",
@@ -318,7 +357,8 @@ const mbtiProfiles = {
         ],
         careers: ["PR 전문가", "호텔리어", "초등교사/상담교사", "영업 매니저", "간호사"],
         good: { type: "ISFP", desc: "호기심 많은 예술가" },
-        bad: { type: "INTP", desc: "논리적인 사색가" }
+        bad: { type: "INTP", desc: "논리적인 사색가" },
+        bgImage: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200" // 따뜻한 호수 석양
     },
     "ENFJ": {
         title: "언행일치형",
@@ -333,7 +373,8 @@ const mbtiProfiles = {
         ],
         careers: ["교육자", "비영리 단체장", "HR 컨설턴트", "홍보 전문가", "종교 지도자"],
         good: { type: "INFP", desc: "열정적인 중재자" },
-        bad: { type: "ISTP", desc: "만능 재주꾼" }
+        bad: { type: "ISTP", desc: "만능 재주꾼" },
+        bgImage: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200" // 일출 산맥 구름
     },
     "ENTJ": {
         title: "지도자형",
@@ -348,7 +389,8 @@ const mbtiProfiles = {
         ],
         careers: ["스타트업 CEO", "경영 컨설턴트", "투자 애널리스트", "변호사", "벤처 정치가"],
         good: { type: "INFP", desc: "열정적인 중재자" },
-        bad: { type: "ISFP", desc: "호기심 많은 예술가" }
+        bad: { type: "ISFP", desc: "호기심 많은 예술가" },
+        bgImage: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=1200" // 웅장한 설산 봉우리
     }
 };
 
@@ -413,6 +455,9 @@ function startQuiz() {
 
 function renderQuestion() {
     const q = questions[currentQuestionIndex];
+    
+    // Change background dynamically based on the current question's nature landscape
+    setNatureBg(q.bgImage);
     
     // Format question index visually (e.g. 01, 02...)
     const formattedNum = String(currentQuestionIndex + 1).padStart(2, '0');
@@ -480,6 +525,9 @@ function triggerAnalysis() {
     setTimeout(() => {
         loadingScreen.classList.add("active");
         
+        // Change background to mist cloud for analytical transition
+        setNatureBg(loadingBg);
+        
         // Dynamic loading bar simulation
         let percentage = 0;
         const interval = setInterval(() => {
@@ -496,6 +544,9 @@ function triggerAnalysis() {
 function showResults() {
     const finalMbti = calculateMBTI();
     const profile = mbtiProfiles[finalMbti];
+    
+    // Change background to match the final calculated personality's natural landscape
+    setNatureBg(profile.bgImage);
     
     // Update Result UI with MBTI results
     resultMbti.textContent = finalMbti;
@@ -627,6 +678,9 @@ function restartQuiz() {
         welcomeScreen.classList.add("active");
         currentQuestionIndex = 0;
         answers = [];
+        
+        // Restore welcome background
+        setNatureBg(defaultWelcomeBg);
     }, 200);
 }
 
@@ -660,3 +714,6 @@ function shareResult() {
         }, 2500);
     }
 }
+
+// Initial welcome screen background load
+setNatureBg(defaultWelcomeBg);
